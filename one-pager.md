@@ -3,10 +3,10 @@
 Siddharth Pandya | Section B | MRS #4 | 23 December 2026
 
 ## The idea
-When an IndiGo flight is cancelled, Aria calls each passenger first. She verifies the booking (PNR and last name), explains the cancellation, offers up to three flights with free seats, then rebooks one after a clear yes, or gives a full refund if the passenger declines all options. She hands over to a human on request or after two failed verifications.
+When an IndiGo flight is cancelled, Aria calls each passenger first. She verifies the booking (PNR and last name), explains the cancellation, offers up to three flights with free seats, then rebooks one after a clear yes, or gives a full refund if the passenger declines all options. If she cannot verify the passenger, or the passenger asks for a person, she points them to IndiGo customer support and ends politely.
 
 ## Stack
-Bolna cascaded engine: Deepgram (speech to text), Bolna-hosted Gemma 4 26B (language model), ElevenLabs Turbo v2.5 (text to speech). Four custom tools on the Mesa sandbox API plus Bolna Transfer Call.
+Bolna cascaded engine: Deepgram (speech to text), Bolna-hosted Gemma 4 26B (language model), ElevenLabs Turbo v2.5 (text to speech). Four custom tools on the Mesa sandbox API.
 
 ## Latency (Bolna execution log of one full web call, 5 turns)
 - Time from end of caller speech to first Aria audio: median 441 ms, worst 508 ms.
@@ -17,12 +17,12 @@ Bolna cascaded engine: Deepgram (speech to text), Bolna-hosted Gemma 4 26B (lang
 ## Cost per call
 - Aria: $0.11 average per call over 14 Bolna calls (about 1 min 43 s each, test calls included), about Rs 10 at an assumed Rs 90 per US dollar.
 - Human agent (estimate): 5 minutes at Rs 15 per minute, about Rs 75 per call.
-- If 30% of calls still go to a human: Rs 10 + 0.3 x Rs 75 = Rs 32.5 per call, 57% less than human only.
+- If 30% of calls still need a human: Rs 10 + 0.3 x Rs 75 = Rs 32.5 per call, 57% less than human only.
 
 ## Business case (estimates)
 - Buyer: IndiGo head of customer support.
 - At 100,000 passenger calls a month: Rs 42.5 lakh saved a month, payback about 2 weeks on an assumed Rs 15 lakh set-up.
-- Beyond cost: calls passengers before they reach the airport, handles many calls in parallel, one consistent process with a human for edge cases.
+- Beyond cost: calls passengers before they reach the airport, handles many calls in parallel, one consistent process, with a human team for the calls she cannot resolve.
 - Sources: IndiGo investor relations (flights and passengers per day); VoxTurn via Tribune India (human cost per minute). Calls per month, set-up cost and the exchange rate are assumptions.
 
 ## Pilot
