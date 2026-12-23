@@ -11,8 +11,8 @@ Case study with mock API and mock data. Not affiliated with or endorsed by IndiG
 ```mermaid
 flowchart LR
   P[Passenger phone / web call] --> STT[STT: Deepgram nova-3]
-  STT --> LLM[LLM: GPT-4.1 mini]
-  LLM --> TTS[TTS: Indian-English voice]
+  STT --> LLM[LLM: Gemma 4 26B, Bolna-hosted]
+  LLM --> TTS[TTS: ElevenLabs Turbo v2.5]
   TTS --> P
   LLM -->|custom functions| API[Mesa Sandbox API]
   API -->|message + data| LLM
